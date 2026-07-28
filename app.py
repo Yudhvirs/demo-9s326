@@ -7,8 +7,8 @@ app = Flask(__name__)
 @app.route('/health')
 def health():
     response = {'status': 'ok', 'service': 'calculator-api'}
-    with open("logs/my-app.log", "at") as fh:
-        json.dump(response, fh)
+    # with open("logs/my-app.log", "at") as fh:
+    #     json.dump(response, fh)
     
     return jsonify(response)
 
