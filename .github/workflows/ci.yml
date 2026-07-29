@@ -2,7 +2,7 @@ name: CI Pipeline
 
 on:
     push:
-        branches: ["main", "dev1"]
+        branches: ["main"]
 
 jobs:
     test-job:
