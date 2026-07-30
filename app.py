@@ -14,7 +14,7 @@ def home():
             "multiply": "/multiply/10/5"
         }
     })
-
+# trigger github actions
 @app.route('/health')
 def health():
     return jsonify({'status': 'ok', 'service': 'calculator-api'})
