@@ -1,16 +1,23 @@
 from flask import Flask, jsonify
 from calculator import add, subtract, multiply
-import json
 
 app = Flask(__name__)
 
+@app.route("/")
+def home():
+    return jsonify({
+        "message": "Calculator API is running!",
+        "available_routes": {
+            "health": "/health",
+            "add": "/add/10/20",
+            "subtract": "/subtract/20/10",
+            "multiply": "/multiply/10/5"
+        }
+    })
+
 @app.route('/health')
 def health():
-    response = {'status': 'ok', 'service': 'calculator-api'}
-    # with open("logs/my-app.log", "at") as fh:
-    #     json.dump(response, fh)
-    
-    return jsonify(response)
+    return jsonify({'status': 'ok', 'service': 'calculator-api'})
 
 @app.route('/add/<int:a>/<int:b>')
 def add_route(a, b):
